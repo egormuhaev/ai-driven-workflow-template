@@ -1,0 +1,60 @@
+---
+description: Core AI workflow rules — statuses, prohibitions, file conventions
+alwaysApply: true
+---
+
+# Workflow Core
+
+This project uses `workflow/` for AI-driven development. Follow these rules in every session.
+
+## Session start (mandatory read order)
+
+1. `workflow/BRIEF.md`
+2. `workflow/state/now.md`
+3. `workflow/tracking.md`
+4. Context-specific files (feature CONTEXT.md or rnd dialogue/index.md)
+
+## Feature statuses (`workflow/tracking.md`)
+
+| Status | Behavior |
+|--------|----------|
+| DEV | Execute tasks from tracking/roadmap |
+| PENDING | Do not work autonomously; ask user before resuming |
+| TESTING | Manual test pass (`docs/testing/`), bugs only; resolve discrepancies |
+| SUCCESS | Frozen; new work via spec or bug only |
+| DEPRECATED | Read-only |
+
+## RND statuses (`workflow/rnd/{slug}/status.md`)
+
+- **Only the user edits `status.md`** — agent must never modify it
+- `research` — investigate, take notes, write dialogue; no production code
+- `pending` — do not touch unless user asks
+- `development` — promote per `outcomes.md` (may be **one feature, multiple features, or project**); agent **must clarify scope** with user before creating folders
+
+## User-only files
+
+Never edit without explicit user instruction:
+
+- `workflow/rnd/*/status.md`
+- Global status changes in `workflow/tracking.md` (ask first for PENDING → DEV)
+
+## Trust levels (all docs and notes)
+
+| Status | May cite? |
+|--------|-----------|
+| current | Yes |
+| needs_review | Only after verifying in code |
+| stale | No |
+| superseded | No — read `superseded_by` |
+
+## Naming
+
+- Feature/RND slugs: `kebab-case` (e.g. `auth-oauth`)
+- Spec files: `{NNN}-{slug}.spec.md`
+- Bug specs: `BUG-{NNN}-{slug}.spec.md` in `bugs/`
+- Test scenarios: «Сценарий N» in `docs/testing/pipelines.md` and `use-cases.md`
+- Discrepancies: entries in `docs/testing/discrepancies.md` (Открытые / Закрытые)
+
+## Templates
+
+Copy from `workflow/_templates/` — do not edit templates in place.

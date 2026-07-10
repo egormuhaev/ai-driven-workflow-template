@@ -1,0 +1,70 @@
+---
+description: Documentation journal — detailed CHANGELOG and decision records
+globs: workflow/features/**/docs/**
+alwaysApply: false
+---
+
+# Documentation Journal
+
+Documentation is not "updated" — it is **journaled** with full context.
+
+## CHANGELOG.md format (required per spec/bug completion)
+
+Every entry must include:
+
+### What changed
+Bullet list of concrete changes.
+
+### Why
+Business/technical reason, link to spec AC or decision.
+
+### How
+Approach taken; reference `decisions/` for alternatives.
+
+### Files touched
+| File | Change |
+
+### What broke / migration
+Breaking changes or "none".
+
+### Verification
+- [ ] tests
+- [ ] manual steps
+
+### Supersedes
+Old doc sections or notes replaced by this change.
+
+## docs/decisions/ (ADR)
+
+Create when:
+- Multiple valid approaches existed
+- Decision affects future specs
+- User explicitly chose one option
+
+Frontmatter: `id`, `date`, `status` (proposed/accepted/rejected/superseded), `related_specs`
+
+## docs/map.md
+
+Keep current — every file listed with `status` and description.
+
+## Obsolete docs
+
+Do not silently delete. Mark `superseded`, note in CHANGELOG, update `map.md`.
+
+## arch.md / design.md
+
+Add header: `> Статус: current | Последняя проверка: YYYY-MM-DD`
+Update `last verified` date when content changes.
+
+## docs/testing/ (manual testing)
+
+Human-readable **QA instructions** — not agent-internal format.
+
+| File | Content |
+|------|---------|
+| `README.md` | Guide for testers |
+| `use-cases.md` | Сценарий N: кто, зачем, поток, альтернативы |
+| `pipelines.md` | Шаги с **Ожидается:**, чекбоксы, результат прогона |
+| `discrepancies.md` | Открытые / закрытые расхождения, prose template |
+
+Write in plain language. No YAML in tester content. Prefer «Сценарий 1» over PIPE-001.

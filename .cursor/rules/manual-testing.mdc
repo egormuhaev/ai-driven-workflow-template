@@ -1,0 +1,46 @@
+---
+description: Manual testing — human-readable instructions for QA testers
+globs: workflow/features/**/docs/testing/**
+alwaysApply: false
+---
+
+# Manual Testing Docs (for testers)
+
+`docs/testing/` is a **human-readable instruction** for manual QA. Write and edit for people, not for machines.
+
+## Audience
+
+Primary reader: **tester** (may not use Cursor). Secondary: agent maintains docs when code changes.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `README.md` | How to use the three files |
+| `use-cases.md` | What should work (user/system view) |
+| `pipelines.md` | How to test step-by-step |
+| `discrepancies.md` | Expected vs actual journal |
+
+## Writing style (mandatory)
+
+- **Russian or project language** — plain, imperative: «Откройте», «Нажмите», «Убедитесь, что»
+- **No YAML frontmatter** in tester-facing content
+- **No required IDs** like PIPE-001 — use «Сценарий 1», «Сценарий 2»
+- Each pipeline step ends with **Ожидается:** on its own line
+- Checkboxes `[ ]` / `[x]` for preconditions and tester progress
+- Small tables only for «Результат прогона» / «Проверено» — not for main steps
+- discrepancies: copy-paste friendly block template, prose fields
+
+## Agent duties
+
+- Match the tone and structure of `_example/docs/testing/`
+- When adding scenarios: ask if wording is clear for testers
+- Link to specs in plain text: `spec 002, AC-1`
+- On mismatch report: add entry to «Открытые» in discrepancies.md
+- Optional internal refs (PIPE/UC) only if team uses them — never required
+
+## When to update
+
+- Testable behavior appears → add/update use-case + pipeline
+- Mismatch found → discrepancies immediately
+- TESTING status → full pass, move closed items to «Закрытые»

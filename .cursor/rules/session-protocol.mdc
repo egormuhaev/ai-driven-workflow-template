@@ -1,0 +1,45 @@
+---
+description: Session protocol — start, work, end checklists for context continuity
+alwaysApply: true
+---
+
+# Session Protocol
+
+Ensures agent stays aware across sessions, including cold start.
+
+## START (every session)
+
+```
+[ ] Read workflow/BRIEF.md
+[ ] Read workflow/state/now.md
+[ ] Read workflow/tracking.md
+[ ] If feature work → read features/{slug}/CONTEXT.md
+[ ] If RND work → read rnd/{slug}/dialogue/index.md (last entry)
+[ ] Verify feature/RND status allows work
+```
+
+## WORK (during session)
+
+```
+[ ] Non-trivial decision → docs/decisions/ or rnd/dialogue/
+[ ] Code change → spec Implementation log (in progress)
+[ ] New note (RND or workflow/notes) → ask user first
+[ ] Do not cite stale/superseded docs without re-verifying code
+```
+
+## END (every session, before finishing)
+
+```
+[ ] Update workflow/state/now.md (in progress, last actions, next step)
+[ ] Update workflow/BRIEF.md (active work section)
+[ ] If feature code touched:
+    [ ] features/{slug}/docs/CHANGELOG.md
+    [ ] features/{slug}/CONTEXT.md
+    [ ] features/{slug}/tracking.md
+[ ] If RND session:
+    [ ] rnd/{slug}/dialogue/YYYY-MM-DD-session-NNN.md
+    [ ] rnd/{slug}/dialogue/index.md
+[ ] If workflow/notes changed → workflow/notes/map.md
+```
+
+Skipping END checklist causes context loss for the next session.

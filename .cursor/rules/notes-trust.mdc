@@ -1,0 +1,40 @@
+---
+description: Agent architecture notes — trust levels and verification
+globs: workflow/notes/**
+alwaysApply: false
+---
+
+# Notes Trust System
+
+`workflow/notes/` is the agent's long-term memory about project architecture.
+
+## Before citing any note
+
+1. Check `workflow/notes/map.md` for status
+2. If `stale` or `superseded` — do not cite; verify in code first
+3. If `needs_review` — verify in code, then update or confirm
+
+## Creating notes
+
+1. Ask user: "Создать заметку `topics/{slug}.md`?"
+2. Copy from `workflow/notes/_template.note.md`
+3. Fill `topic`, `status: current`, `last_verified`, `verified_against`
+4. Add row to `workflow/notes/map.md`
+
+## Updating notes
+
+After feature work touching related code:
+- Update `last_verified` and `verified_against`
+- If code contradicts note → fix note OR set `needs_review` + note in `state/now.md`
+
+## Obsoleting notes
+
+1. Set `status: superseded`, `superseded_by: topics/new.md`
+2. Move file to `workflow/notes/trash/`
+3. Update `map.md`
+
+## Exploration mode
+
+When studying codebase without a specific task:
+- Propose notes for significant patterns
+- Never auto-create without user approval

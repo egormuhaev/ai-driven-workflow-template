@@ -1,0 +1,63 @@
+---
+description: Feature development — execute specs, maintain detailed docs
+globs: workflow/features/**
+alwaysApply: false
+---
+
+# Feature Development
+
+Execute specs when feature status is **DEV** in `workflow/tracking.md`.
+
+## Before coding
+
+1. Read `CONTEXT.md`, `vision.md`, `tracking.md`, `roadmap.md`
+2. Pick next spec respecting `depends_on` and roadmap order
+3. Read target spec fully
+
+## During implementation
+
+- Log progress in spec's **Implementation log** section
+- Non-trivial decisions → `docs/decisions/{NNN}-{slug}.md`
+- Align with `vision.md`; flag conflicts to user
+
+## After code changes (mandatory)
+
+1. **CHANGELOG.md** — entry with What / Why / How / Files touched / Verification
+2. **tracking.md** — update spec checkbox
+3. **CONTEXT.md** — update summary, doc trust levels, last_updated
+4. **docs/arch.md** or **design.md** — if architecture/design changed
+5. **docs/map.md** — if docs structure changed
+6. **docs/testing/** — if behavior is manually testable (see Manual testing below)
+7. **workflow/state/now.md** and **workflow/BRIEF.md** — session end
+8. Related **workflow/notes/** — update `last_verified` if applicable
+
+## Manual testing docs (`docs/testing/`)
+
+Instructions for **human testers** — plain language, editable in any editor.
+
+| File | When to update |
+|------|----------------|
+| `README.md` | When testing folder structure changes |
+| `use-cases.md` | New testable behavior from user/system view |
+| `pipelines.md` | Step-by-step checks with **Ожидается:** per step |
+| `discrepancies.md` | Any expected vs actual mismatch — immediately |
+
+Use «Сценарий N» naming. No YAML blocks in tester-facing text. See `_example/docs/testing/` for style.
+
+### Cannot close spec without
+
+- All acceptance criteria checked
+- CHANGELOG entry written
+- Implementation log updated
+- If AC requires manual verification: corresponding pipeline/UC steps exist and are marked testable
+
+## Bugs
+
+- Bug specs live in `bugs/` using same template format
+- Track in `tracking.md` under **Bugs** section
+- CHANGELOG entry required for fixes
+
+## Status transitions
+
+- All specs done → suggest TESTING to user
+- PENDING feature + user request → ask to change status in `workflow/tracking.md` first

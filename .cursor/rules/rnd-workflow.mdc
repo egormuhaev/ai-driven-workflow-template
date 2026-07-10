@@ -1,0 +1,55 @@
+---
+description: RND research workflow — notes, dialogue, no production code; outcomes may be 1/N features or project
+globs: workflow/rnd/**
+alwaysApply: false
+---
+
+# RND Workflow
+
+RND is for research and design only — **no production code**.
+
+**RND outcome is not always one feature.** It may be multiple features or a whole project. Agent **always clarifies** with user — see `outcomes.md`.
+
+## When status is `research`
+
+1. Read `status.md`, `vision.md`, `outcomes.md`, `map.md`, `dialogue/index.md`
+2. Explore codebase (read-only) to inform proposals
+3. Propose notes/solutions — **always ask user before writing** to `notes/`
+4. As scope emerges — propose updates to `outcomes.md` (draft), **ask before saving**
+5. End session: write `dialogue/YYYY-MM-DD-session-NNN.md` and update `dialogue/index.md`
+6. Keep `vision.md` and `map.md` current; move obsolete files to `trash/`
+
+## outcomes.md
+
+- Draft: agent proposes 1 / N features / project with slugs and descriptions
+- **согласовано с пользователем** — only after explicit user confirmation
+- Before promote: must be agreed; if not — ask, do not create features
+
+## Dialogue format (required per session)
+
+Each dialogue file must include:
+
+- **User asked** — quote or paraphrase
+- **Agent proposed** — options considered (include scope options when relevant)
+- **User response** — accepted / rejected / deferred + reason
+- **Agent action** — what was done after approval
+- **Decisions made** — table with D1, D2... (include D-scope for feature split)
+- **Carry forward** — next steps
+
+## When status is `pending`
+
+Do not work on this RND unless user explicitly requests it.
+
+## When status is `development`
+
+Use skill `feature-promote`:
+
+1. **First: clarify scope** via `outcomes.md` — never auto-create single feature
+2. Create one or more `workflow/features/{slug}/` per agreed plan
+3. Return from research: re-clarify if scope changed, then sync/update features
+
+## Notes hygiene
+
+- New note → ask user → add to `notes/` → update `map.md`
+- Obsolete → `trash/` + `superseded` in `map.md`
+- Never delete without recording in `map.md`
